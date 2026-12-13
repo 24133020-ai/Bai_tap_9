@@ -67,6 +67,9 @@ Trong `.env` cần điền:
 
 Luồng nên thử: `/register` → nhận OTP → `/verify-otp` → `/login` · `/forgot-password` → OTP → `/reset-password` · đăng nhập `admin` → **Users** (tìm kiếm, phân trang, thêm/sửa/xóa) · **Products** (thêm kèm ảnh, sửa, xóa).
 
+Lệnh chạy thử: cd vd3-shop rồi 
+mvn spring-boot:run. Mở http://localhost:8080
+
 ### Chạy thử khi chưa cài SQL Server (profile H2, dữ liệu nằm trong RAM)
 ```powershell
 mvn spring-boot:run "-Dspring-boot.run.profiles=h2"
