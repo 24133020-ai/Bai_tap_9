@@ -71,7 +71,6 @@ Luồng nên thử: `/register` → nhận OTP → `/verify-otp` → `/login` ·
 ```powershell
 mvn spring-boot:run "-Dspring-boot.run.profiles=h2"
 ```
-(Trong PowerShell bắt buộc để dấu `"` quanh tham số `-D`.)
 
 ### Build thành file JAR rồi chạy
 ```powershell
@@ -83,93 +82,3 @@ Build cả 3 ví dụ một lần: chạy `mvn clean package -DskipTests` ở th
 ### Chạy bằng VS Code
 Mở thư mục gốc → Run and Debug (Ctrl+Shift+D) → chọn **VD1 / VD2 / VD3** (file `.vscode/launch.json` đã đặt sẵn thư mục làm việc để đọc đúng `.env`) → F5. Hoặc dùng **Spring Boot Dashboard** ở thanh bên trái.
 
----
-
-## 3. Xử lý lỗi thường gặp
-
-| Triệu chứng | Nguyên nhân / cách xử lý |
-|---|---|
-| `Login failed for user 'sa'` | Sai mật khẩu, hoặc chưa bật Mixed Mode / chưa enable `sa` (mục 1.3) |
-| `The TCP/IP connection to the host localhost, port 1433 has failed` | Chưa bật TCP/IP hoặc chưa restart service SQL Server |
-| `Cannot open database "webst3" requested by the login` | Chưa chạy `database/create-databases.sql` |
-| `invalid target release: 17` / `release version 17 not supported` | JDK đang dùng < 17 (xem `mvn -v`) |
-| `Port 8080 was already in use` | Đặt `SERVER_PORT=8090` trong `.env` |
-| Mail lỗi `535 Authentication failed` | Dùng App Password, không dùng mật khẩu Gmail; hoặc tạm đặt `MAIL_ENABLED=false` |
-| VS Code báo đỏ `getXxx()` / `builder()` | Cài Lombok extension, rồi `Ctrl+Shift+P` → *Java: Clean Java Language Server Workspace* |
-| Tiếng Việt bị lỗi font | File phải lưu UTF-8 (đã cấu hình `files.encoding`) |
-| Lần đầu `mvn` rất chậm | Đang tải thư viện về `~/.m2`, lần sau nhanh |
-
----
-
-## 4. Đưa lên Git / GitHub
-
-Repo đã có sẵn `.gitignore` chặn `target/` và **`.env`** (chứa mật khẩu DB, Gmail, Cloudinary). Mình đã thử thật: `.env` bị bỏ qua, `.env.example` vẫn được commit.
-
-### 4.1 Cài đặt một lần
-```powershell
-git --version                                   # chưa có thì cài từ https://git-scm.com
-git config --global user.name  "Ten Cua Ban"
-git config --global user.email "email-dang-ky-github@example.com"
-```
-
-### 4.2 Tạo repo rỗng trên GitHub
-GitHub → **New repository** → đặt tên (vd `spring-security-3vd`) → **không** tick "Add a README / .gitignore / license" (để repo rỗng) → Create.
-
-### 4.3 Commit và push
-Chạy ở **thư mục gốc** `spring-security-3vd`:
-```powershell
-git init -b main
-git status                                      # kiểm tra: KHÔNG thấy .env trong danh sách
-git add .
-git commit -m "Spring Security: 3 vi du (login email, custom login, shop)"
-
-git remote add origin https://github.com/<ten-github-cua-ban>/spring-security-3vd.git
-git push -u origin main
-```
-Lần push đầu GitHub sẽ yêu cầu đăng nhập. **Mật khẩu tài khoản không dùng được nữa**, hãy dùng một trong hai cách:
-- **Git Credential Manager** (đi kèm Git for Windows): cửa sổ trình duyệt hiện lên, đăng nhập GitHub là xong.
-- **Personal Access Token**: GitHub → Settings → Developer settings → Personal access tokens → tạo token có quyền `repo`, dán vào ô password.
-
-Làm bằng giao diện VS Code: biểu tượng **Source Control** (Ctrl+Shift+G) → *Initialize Repository* → nhập message → Commit → *Publish Branch* (VS Code tự tạo repo GitHub nếu bạn đăng nhập).
-
-### 4.4 Các lần sau
-```powershell
-git add .
-git commit -m "mo ta thay doi"
-git push
-```
-
-### 4.5 Nếu lỡ commit `.env`
-Chỉ xóa file khỏi commit là **chưa đủ** vì mật khẩu vẫn nằm trong lịch sử Git. Hãy **đổi/thu hồi ngay** mật khẩu `sa`, Gmail App Password, Cloudinary API secret. Sau đó mới dọn lịch sử.
-
-> **Lưu ý về file PDF hướng dẫn:** phần `.env` mẫu trong PDF có `MAIL_PASSWORD` và `CLOUDINARY_API_SECRET` trông như giá trị thật. Nếu chúng là của bạn hoặc của giảng viên, đừng đưa vào Git và nên thu hồi/tạo lại.
-
----
-
-## 5. Những chỗ khác với hướng dẫn gốc
-
-Mình bám sát 3 file hướng dẫn, chỉ đổi khi code mẫu sẽ lỗi hoặc có lỗ hổng:
-
-| Chỗ | Hướng dẫn gốc | Bản này |
-|---|---|---|
-| Java | JDK 26 | `java.version=17` (JDK ≥ 17 đều build) |
-| Tomcat | – | Dùng Tomcat nhúng của Boot (lý do ở mục 1.2) |
-| Role ban đầu (VD3) | Tự `INSERT INTO roles` bằng SQL | Tự tạo `ROLE_USER`, `ROLE_ADMIN` + 1 tài khoản admin khi khởi động (`DataInitializer`) |
-| Sửa/xóa Product (VD3) | User nào cũng sửa/xóa được product của người khác | Chỉ chủ sở hữu hoặc ADMIN; nút Edit/Delete ẩn với người khác |
-| Xóa User còn product (VD3) | Lỗi 500 do khóa ngoại | Báo "còn N sản phẩm, hãy xóa trước" |
-| Form sửa User (VD3) | Khi validate lỗi, `id` mất → URL form hỏng | Controller gán lại `id` |
-| `th:action` form Product | Chuỗi trần `'/products/create'` (hỏng khi có context-path) | Dùng `@{...}` |
-| Resend OTP | Gửi OTP cho email bất kỳ | Chỉ gửi cho tài khoản tồn tại và chưa kích hoạt |
-| Redirect kèm email | Ghép chuỗi `?email=` + email (hỏng với ký tự `+`) | Dùng `addAttribute` để tự mã hóa |
-| `ProductRepository.search` | `join fetch` + `Page` không có `countQuery` | Thêm `countQuery` riêng |
-| `maximumSessions(1)` | Thiếu `HttpSessionEventPublisher` và `equals/hashCode` của principal nên không hiệu lực | Bổ sung cả hai |
-| Quyền (authority) | Lambda `GrantedAuthority` (không serialize tốt) | `SimpleGrantedAuthority` |
-| `ErrorController` | Class không có handler | Bỏ, dùng `error.html` mặc định của Boot |
-| Gửi mail lỗi / chưa cấu hình | Lỗi 500 | Báo lỗi trên form; có chế độ `MAIL_ENABLED=false` |
-| Bean `characterEncodingFilter` | Phải bật `allow-bean-definition-overriding` | Đổi tên bean, không cần bật |
-
-## 6. Hạn chế đã biết
-- Đăng ký nhập sai email thì username/email đó bị giữ ở trạng thái chưa kích hoạt; hiện chưa có chức năng dọn tài khoản chưa xác nhận.
-- `forgot-password` báo rõ "Email không tồn tại" (như hướng dẫn gốc) nên có thể dò email đã đăng ký.
-- Mật khẩu mặc định `123456` của admin chỉ phù hợp để học; đặt `ADMIN_PASSWORD` khác khi đưa lên server thật.
-- Ảnh sản phẩm lưu dạng `url|public_id` trong một cột (theo hướng dẫn) để xóa được ảnh trên Cloudinary.
