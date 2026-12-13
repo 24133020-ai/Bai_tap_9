@@ -1,0 +1,28 @@
+# Build
+target/
+*.class
+*.jar
+*.war
+
+# Bí mật - KHÔNG commit
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.factorypath
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+
+# Khác
+*.log
+HELP.md
+.DS_Store
+Thumbs.db

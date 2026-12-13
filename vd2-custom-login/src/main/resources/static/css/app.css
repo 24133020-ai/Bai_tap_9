@@ -1,0 +1,8 @@
+body { margin: 0; font-family: Arial, sans-serif; background: #f5f7fb; color: #1f2937 }
+nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 10px 24px; background: #111827; color: #fff }
+nav a { color: #fff; text-decoration: none; font-weight: 700 }
+nav div { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+main { max-width: 900px; margin: 30px auto; padding: 0 20px }
+footer { text-align: center; padding: 20px; color: #6b7280 }
+input { padding: 9px; min-width: 260px }
+button { padding: 8px 14px; cursor: pointer }

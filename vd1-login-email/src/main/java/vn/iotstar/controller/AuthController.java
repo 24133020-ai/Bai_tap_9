@@ -1,0 +1,13 @@
+package vn.iotstar.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+/** POST /login do Spring Security tự xử lý. */
+@Controller
+public class AuthController {
+    @GetMapping("/login")
+    public String login() {
+        return "auth/login";
+    }
+}

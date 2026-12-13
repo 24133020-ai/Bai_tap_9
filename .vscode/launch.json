@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "VD1 - Login bang email (8088)",
+      "request": "launch",
+      "mainClass": "vn.iotstar.Springboot18Application",
+      "cwd": "${workspaceFolder}/vd1-login-email"
+    },
+    {
+      "type": "java",
+      "name": "VD2 - Custom login (8081)",
+      "request": "launch",
+      "mainClass": "vn.iotstar.Springboot19Application",
+      "cwd": "${workspaceFolder}/vd2-custom-login"
+    },
+    {
+      "type": "java",
+      "name": "VD3 - Shop (8080)",
+      "request": "launch",
+      "mainClass": "vn.iotstar.ShopApplication",
+      "cwd": "${workspaceFolder}/vd3-shop"
+    }
+  ]
+}

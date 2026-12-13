@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- POM tổng chỉ để build cả 3 ví dụ cùng lúc: mvn -q clean package -DskipTests
+     (mỗi ví dụ vẫn là một project Spring Boot độc lập, chạy riêng trong thư mục của nó) -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>vn.iotstar</groupId>
+    <artifactId>spring-security-3vd</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>spring-security-3vd</name>
+    <modules>
+        <module>vd1-login-email</module>
+        <module>vd2-custom-login</module>
+        <module>vd3-shop</module>
+    </modules>
+</project>
