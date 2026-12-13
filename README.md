@@ -9,7 +9,7 @@
 Mỗi ví dụ là một project Maven độc lập (3 cổng khác nhau nên chạy cùng lúc được).
 
 
-## 1. Chuẩn bị máy
+## 1. Chuẩn bị 
 
 ### 1.1 JDK
 Cần **JDK 17 trở lên** (hướng dẫn gốc dùng JDK 26, nhưng 17/21/25/26 đều build được vì `pom.xml` đặt `java.version=17`).
